@@ -1,295 +1,71 @@
-I want to completely redesign the LearnHub landing page (homepage).
-The current homepage is in src/pages/index.tsx and uses 
-src/components/HomepageFeatures/. Replace everything with a 
-professional, modern design.
+Reorganize the LearnHub project folder structure to be cleaner and more 
+professional. Here is the exact current structure from the project:
 
-=== STEP 1 — INSTALL FONTS ===
-In docusaurus.config.ts, add this inside the <head> config:
-  {
-    tagName: 'link',
-    attributes: {
-      rel: 'preconnect',
-      href: 'https://fonts.googleapis.com',
-    },
-  },
-  {
-    tagName: 'link',
-    attributes: {
-      rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap',
-    },
-  },
+CURRENT STRUCTURE (from screenshot):
+LearnHub/
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   ├── workflows/
+│   └── pull_request_template.md
+├── blog/
+│   ├── 2021-08-26-welcome/
+│   ├── 2019-05-28-first-blog-post.md
+│   ├── 2019-05-29-long-blog-post.md
+│   ├── 2021-08-01-mdx-blog-post.mdx
+│   ├── authors.yml
+│   └── tags.yml
+├── docs/
+│   ├── AI/
+│   ├── blockchain-development/
+│   ├── data-structure-algorithms/
+│   ├── devops/
+│   ├── generative-ai/
+│   ├── notes/
+│   ├── web-developement/          ← typo: should be web-development
+│   ├── code-playground-demo.md
+│   └── intro.md
+├── lectures/
+│   └── Videoelectures.js          ← this is misplaced
+├── src/
+│   ├── components/
+│   ├── css/
+│   ├── pages/
+│   └── theme/
+├── static/
+│   ├── img/
+│   ├── videos/
+│   └── .nojekyll
+├── .gitignore
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── docusaurus.config.ts
+├── LEARN.md
+├── LICENSE
+├── package-lock.json
+├── package.json
+├── README.md
+├── SECURITY.md
+├── sidebars.ts
+└── tsconfig.json
 
-=== STEP 2 — REPLACE src/pages/index.tsx ===
-Delete everything in this file and replace with:
+IMPROVEMENTS TO MAKE:
 
-import React from 'react';
-import Layout from '@theme/Layout';
-import styles from './index.module.css';
+1. RENAME folder: docs/web-developement → docs/web-development (fix typo)
 
-const courses = [
-  { icon: '🌐', title: 'Web Development', badge: 'Beginner → Advanced', badgeClass: 'beginner', desc: 'HTML, CSS, JavaScript, React, and modern frameworks. Build production-ready web apps.', modules: '44 modules', path: '/docs/web-development/' },
-  { icon: '🤖', title: 'Generative AI', badge: 'Intermediate', badgeClass: 'intermediate', desc: 'Prompting, LLMs, DALL-E, and building AI-powered applications from scratch.', modules: '18 modules', path: '/docs/generative-ai/' },
-  { icon: '🧮', title: 'DSA', badge: 'Beginner → Intermediate', badgeClass: 'beginner', desc: 'Arrays, trees, graphs, dynamic programming — with 200+ curated practice problems.', modules: '32 modules', path: '/docs/data-structure-algorithms/' },
-  { icon: '⛓️', title: 'Blockchain', badge: 'Advanced', badgeClass: 'advanced', desc: 'Smart contracts, Solidity, Web3.js, and decentralized app architecture.', modules: '22 modules', path: '/docs/blockchain-development/' },
-  { icon: '🚀', title: 'DevOps', badge: 'Intermediate', badgeClass: 'intermediate', desc: 'Docker, Kubernetes, CI/CD pipelines, cloud deployment, and infrastructure as code.', modules: '26 modules', path: '/docs/devops/' },
-  { icon: '🧠', title: 'Artificial Intelligence', badge: 'Intermediate', badgeClass: 'intermediate', desc: 'Machine learning, neural networks, NLP, and real-world AI applications.', modules: '20 modules', path: '/docs/AI/' },
-];
+2. MOVE lectures/Videoelectures.js → src/components/VideoLectures/
+   VideoLectures.js (fix filename typo too: Videoelectures → VideoLectures)
+   Then DELETE the now-empty lectures/ folder
 
-const whyCards = [
-  { icon: '💻', title: 'Live code editor', desc: 'Write, run, and debug code directly in the browser with Monaco Editor. No setup, no friction.' },
-  { icon: '📊', title: 'Progress tracking', desc: 'Visual progress indicators so you always know where you are and what is next in your path.' },
-  { icon: '🧠', title: 'Quizzes & assessments', desc: 'Reinforce concepts with interactive quizzes at the end of every module. Learn by doing.' },
-  { icon: '🎥', title: 'Video lectures', desc: 'Prefer video? Every topic has embedded video content for visual learners on the go.' },
-];
+3. MOVE docs/code-playground-demo.md → docs/notes/code-playground-demo.md
+   (it belongs with supplementary docs, not root of docs/)
 
-const marqueeItems = [
-  'Web Development','TypeScript','Generative AI',
-  'React & Next.js','Blockchain & Web3','Data Structures',
-  'DevOps & CI/CD','System Design',
-];
+4. In sidebars.ts — update any reference from:
+   'web-developement' → 'web-development'
+   'lectures/Videoelectures' → wherever the new path is
 
-export default function Home() {
-  return (
-    <Layout title="LearnHub — Master Technology Skills" description="Open-source interactive learning platform">
-      <main className={styles.main}>
+5. In docusaurus.config.ts — check and update any path references to 
+   'web-developement' or 'lectures/' accordingly
 
-        {/* HERO */}
-        <section className={styles.hero}>
-          <div className={styles.heroContent}>
-            <div className={styles.heroTag}>
-              <span className={styles.heroTagDot}></span>
-              Open Source · Free Forever
-            </div>
-            <h1 className={styles.heroTitle}>
-              Learn to code.<br />
-              <span className={styles.accentGreen}>Build</span> real{' '}
-              <span className={styles.accentRed}>things.</span>
-            </h1>
-            <p className={styles.heroSub}>
-              Master Web Development, AI, Blockchain, DevOps, and DSA through
-              hands-on modules, live code challenges, and interactive quizzes.
-            </p>
-            <div className={styles.heroActions}>
-              <a href="/docs/intro" className={styles.btnPrimary}>Start Learning →</a>
-              <a href="/docs/intro" className={styles.btnSecondary}>View Roadmap</a>
-            </div>
-            <div className={styles.heroStats}>
-              <div><div className={styles.statNum}>200+</div><div className={styles.statLabel}>Learning modules</div></div>
-              <div><div className={styles.statNum}>6</div><div className={styles.statLabel}>Tech domains</div></div>
-              <div><div className={styles.statNum}>100%</div><div className={styles.statLabel}>Free & open source</div></div>
-            </div>
-          </div>
-          <div className={styles.heroVisual}>
-            <div className={styles.badgeFloat}>
-              <div className={styles.badgeTitle}>✓ Problem Solved</div>
-              <div className={styles.badgeSub}>Runtime: 42ms · beats 97.8%</div>
-            </div>
-            <div className={styles.editorCard}>
-              <div className={styles.editorBar}>
-                <span className={`${styles.dot} ${styles.dotR}`}></span>
-                <span className={`${styles.dot} ${styles.dotY}`}></span>
-                <span className={`${styles.dot} ${styles.dotG}`}></span>
-                <div className={styles.editorTabs}>
-                  <span className={`${styles.etab} ${styles.etabActive}`}>binary-search.js</span>
-                  <span className={styles.etab}>linked-list.ts</span>
-                </div>
-              </div>
-              <div className={styles.editorBody}>
-                <pre>{`// LeetCode — Binary Search (Medium)
-// Time: O(log n) · Space: O(1)
+6. Do NOT delete or move any other files.
 
-function binarySearch(nums, target) {
-  let left = 0, right = nums.length - 1;
-  while (left <= right) {
-    const mid = Math.floor((left + right) / 2);
-    if (nums[mid] === target) return mid;
-    left = nums[mid] < target ? mid + 1 : left;
-    right = nums[mid] > target ? mid - 1 : right;
-  }
-  return -1;
-}`}</pre>
-              </div>
-              <div className={styles.successBar}>
-                <span className={styles.successDot}></span>
-                <span>All 47 test cases passed · Memory: 41.2 MB</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* MARQUEE */}
-        <div className={styles.marqueeSection}>
-          <div className={styles.marqueeInner}>
-            {[...marqueeItems, ...marqueeItems].map((item, i) => (
-              <div key={i} className={styles.marqueeItem}>
-                <span className={styles.marqueeDot}></span>{item}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* COURSES */}
-        <section className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <div>
-              <div className={styles.sectionLabel}>Curriculum</div>
-              <h2 className={styles.sectionTitle}>Six paths.<br />Infinite possibilities.</h2>
-            </div>
-            <p className={styles.sectionSub}>
-              Every course is structured with clear learning paths,
-              hands-on challenges, and real projects.
-            </p>
-          </div>
-          <div className={styles.coursesGrid}>
-            {courses.map((c, i) => (
-              <a key={i} href={c.path} className={styles.courseCard}>
-                <div className={`${styles.courseIcon} ${styles['ci' + i]}`}>{c.icon}</div>
-                <div className={styles.courseTitle}>{c.title}</div>
-                <div className={`${styles.courseBadge} ${styles['cb' + c.badgeClass]}`}>{c.badge}</div>
-                <p className={styles.courseDesc}>{c.desc}</p>
-                <div className={styles.courseFooter}>
-                  <span className={styles.courseMeta}>{c.modules}</span>
-                  <div className={styles.courseArrow}>→</div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        {/* WHY */}
-        <section className={styles.whySection}>
-          <div className={styles.whyInner}>
-            <div className={styles.whyLabel}>Why LearnHub</div>
-            <h2 className={styles.whyTitle}>Built different.</h2>
-            <div className={styles.whyGrid}>
-              {whyCards.map((w, i) => (
-                <div key={i} className={styles.whyCard}>
-                  <div className={styles.whyIcon}>{w.icon}</div>
-                  <div className={styles.whyCardTitle}>{w.title}</div>
-                  <p className={styles.whyCardDesc}>{w.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </Layout>
-  );
-}
-
-
-=== STEP 3 — CREATE src/pages/index.module.css ===
-Create this file (or replace if it exists) with:
-
-.main { font-family: 'DM Sans', sans-serif; }
-
-/* HERO */
-.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 80px 24px 60px; }
-.heroTag { display: inline-flex; align-items: center; gap: 8px; background: #e8f7ef; color: #0d6e3f; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
-.heroTagDot { width: 7px; height: 7px; background: #1a9e5c; border-radius: 50%; flex-shrink: 0; }
-.heroTitle { font-family: 'Syne', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 20px; }
-.accentGreen { color: #1a9e5c; }
-.accentRed { color: #e8402a; }
-.heroSub { font-size: 16px; color: #3a3a3a; line-height: 1.7; margin-bottom: 36px; max-width: 420px; }
-.heroActions { display: flex; gap: 12px; flex-wrap: wrap; }
-.btnPrimary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; background: #0f0f0f; color: #fff; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 0.15s, background 0.15s; }
-.btnPrimary:hover { background: #1a1a1a; transform: translateY(-1px); color: #fff; text-decoration: none; }
-.btnSecondary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; background: transparent; color: #0f0f0f; border: 1.5px solid #d0d0c8; border-radius: 10px; font-size: 15px; font-weight: 500; text-decoration: none; transition: border-color 0.15s, background 0.15s; }
-.btnSecondary:hover { border-color: #0f0f0f; background: #f7f7f5; text-decoration: none; }
-.heroStats { display: flex; gap: 32px; margin-top: 44px; padding-top: 32px; border-top: 1px solid #e4e4e0; }
-.statNum { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; }
-.statLabel { font-size: 12px; color: #888; margin-top: 2px; }
-
-/* EDITOR */
-.heroVisual { position: relative; }
-.badgeFloat { position: absolute; top: -16px; right: -16px; background: #fff; border: 1px solid #e4e4e0; border-radius: 10px; padding: 10px 14px; font-size: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.08); z-index: 2; }
-.badgeTitle { font-weight: 500; margin-bottom: 2px; }
-.badgeSub { color: #888; }
-.editorCard { background: #1a1a1a; border-radius: 20px; overflow: hidden; border: 1px solid #333; }
-.editorBar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #111; border-bottom: 1px solid #2a2a2a; }
-.dot { width: 10px; height: 10px; border-radius: 50%; }
-.dotR { background: #ff5f56; }
-.dotY { background: #ffbd2e; }
-.dotG { background: #27c93f; }
-.editorTabs { display: flex; gap: 2px; margin-left: 12px; }
-.etab { font-size: 11px; padding: 4px 12px; border-radius: 5px; color: #888; }
-.etabActive { background: #2a2a2a; color: #e0e0e0; }
-.editorBody { padding: 20px; }
-.editorBody pre { font-family: 'Fira Code', 'Courier New', monospace; font-size: 12px; color: #82aaff; line-height: 1.9; margin: 0; white-space: pre-wrap; }
-.successBar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #0d3d1f; border-top: 1px solid #1a6635; font-size: 12px; color: #4ade80; }
-.successDot { width: 8px; height: 8px; background: #27c93f; border-radius: 50%; flex-shrink: 0; }
-
-/* MARQUEE */
-.marqueeSection { background: #f7f7f5; border-top: 1px solid #e4e4e0; border-bottom: 1px solid #e4e4e0; padding: 14px 0; overflow: hidden; }
-.marqueeInner { display: flex; gap: 48px; animation: marqueeScroll 20s linear infinite; white-space: nowrap; }
-.marqueeItem { font-size: 13px; font-weight: 500; color: #888; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.marqueeDot { width: 6px; height: 6px; background: #1a9e5c; border-radius: 50%; display: inline-block; }
-@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-/* COURSES */
-.section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
-.sectionHeader { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; gap: 24px; flex-wrap: wrap; }
-.sectionLabel { font-size: 12px; font-weight: 500; color: #1a9e5c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-.sectionTitle { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -1px; }
-.sectionSub { font-size: 16px; color: #3a3a3a; max-width: 360px; line-height: 1.7; }
-.coursesGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.courseCard { background: #fff; border: 1px solid #e4e4e0; border-radius: 20px; padding: 24px; cursor: pointer; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit; display: block; }
-.courseCard:hover { border-color: #d0d0c8; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.07); text-decoration: none; }
-.courseIcon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 22px; }
-.ci0 { background: #e8f0ff; }
-.ci1 { background: #f0eaff; }
-.ci2 { background: #e8f7ef; }
-.ci3 { background: #fff3e8; }
-.ci4 { background: #e8f6f8; }
-.ci5 { background: #f0eaff; }
-.courseTitle { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
-.courseBadge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 100px; font-weight: 500; margin-bottom: 12px; }
-.cbbeginner { background: #e8f7ef; color: #0d6e3f; }
-.cbintermediate { background: #fff3e8; color: #b85a00; }
-.cbadvanced { background: #ffeaea; color: #c0392b; }
-.courseDesc { font-size: 13px; color: #3a3a3a; line-height: 1.6; margin-bottom: 20px; }
-.courseFooter { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e4e4e0; padding-top: 16px; }
-.courseMeta { font-size: 12px; color: #888; }
-.courseArrow { width: 28px; height: 28px; background: #f7f7f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; transition: background 0.15s, color 0.15s; }
-.courseCard:hover .courseArrow { background: #0f0f0f; color: #fff; }
-
-/* WHY */
-.whySection { background: #0f0f0f; color: #fff; padding: 80px 24px; }
-.whyInner { max-width: 1100px; margin: 0 auto; }
-.whyLabel { font-size: 12px; font-weight: 500; color: #1a9e5c; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
-.whyTitle { font-family: 'Syne', sans-serif; font-size: 38px; font-weight: 700; letter-spacing: -1px; margin-bottom: 48px; }
-.whyGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.whyCard { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 20px; padding: 28px; transition: border-color 0.2s; }
-.whyCard:hover { border-color: #3a3a3a; }
-.whyIcon { width: 40px; height: 40px; background: #2a2a2a; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 18px; }
-.whyCardTitle { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
-.whyCardDesc { font-size: 13px; color: #888; line-height: 1.7; }
-
-/* RESPONSIVE */
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .heroVisual { display: none; }
-  .coursesGrid { grid-template-columns: repeat(2, 1fr); }
-  .whyGrid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 600px) {
-  .heroTitle { font-size: 36px; }
-  .coursesGrid { grid-template-columns: 1fr; }
-  .whyGrid { grid-template-columns: 1fr; }
-  .sectionTitle { font-size: 28px; }
-}
-
-
-=== STEP 4 — DELETE old component ===
-Delete or empty out:
-  src/components/HomepageFeatures/index.tsx
-  src/components/HomepageFeatures/styles.module.css
-
-=== STEP 5 — VERIFY ===
-Run: npm start
-Check that http://localhost:3000 shows the new homepage.
-Fix any TypeScript errors if they appear.
-Do NOT modify docusaurus.config.ts navbar or footer links.
-Do NOT change anything in the docs/ folder.
+7. After all changes, show a summary of every file renamed, moved, or updated.
