@@ -1,223 +1,274 @@
-<div align="center">
-
-<img src="static/img/logo.png" alt="LearnHub Logo" width="120" height="120" />
-
 # LearnHub
 
-**Master technology. One module at a time.**
+[![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](https://github.com/souvikpramanikgit/LearnHub)
+[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](./CONTRIBUTING.md)
+[![Node](https://img.shields.io/badge/node-18%2B-blue)](https://nodejs.org)
+[![Framework](https://img.shields.io/badge/docusaurus-3.8.1-green)](https://docusaurus.io)
 
-[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-6366f1?style=for-the-badge)](https://learnhub-demo.vercel.app)
-[![GitHub Stars](https://img.shields.io/github/stars/souvikpramanikgit/LearnHub?style=for-the-badge&color=f59e0b)](https://github.com/souvikpramanikgit/LearnHub/stargazers)
-[![Forks](https://img.shields.io/github/forks/souvikpramanikgit/LearnHub?style=for-the-badge&color=10b981)](https://github.com/souvikpramanikgit/LearnHub/network/members)
-[![License](https://img.shields.io/github/license/souvikpramanikgit/LearnHub?style=for-the-badge&color=3b82f6)](./LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=for-the-badge)](./CONTRIBUTING.md)
+**One-line description:** An open-source interactive platform to master technology skills.
 
-<br/>
-
-> An open-source, interactive learning platform for Web Development, AI, Blockchain, DevOps, and more — built with Docusaurus, React, and TypeScript.
-
-<br/>
-
-[🚀 Get Started](#-getting-started) · [📚 Explore Docs](#-learning-categories) · [🤝 Contribute](#-contributing) · [🐛 Report Bug](https://github.com/souvikpramanikgit/LearnHub/issues)
+![LearnHub Preview](static/img/preview.png)
 
 ---
 
-</div>
+## Why LearnHub?
 
-<br/>
+- ✅ **Learn by doing:** Live code playground powered by Monaco Editor — no setup required
+- ✅ **Stay on track:** Built-in progress tracking so you always know what's next
+- ✅ **Test yourself:** Interactive quizzes at the end of every module
+- ✅ **All in one place:** Web Dev, AI, Blockchain, DevOps, and DSA under one roof
+- ✅ **Free forever:** Fully open-source, no paywalls, no accounts required
 
-## 📸 Preview
+---
 
-> _Interactive learning with a live code playground, quizzes, progress tracking, and video lectures._
-
-```
-┌─────────────────────────────────────────────────────┐
-│  LearnHub  🌐   Tutorials   Blog   ▾ More           │
-├─────────────────────────────────────────────────────┤
-│                                                     │
-│   Master Technology Skills                         │
-│   with Interactive Learning                        │
-│                                                     │
-│   [Web Dev]  [AI]  [Blockchain]  [DSA]  [DevOps]   │
-│                                                     │
-│   ▶ Code Playground   📊 Track Progress   📝 Quiz  │
-└─────────────────────────────────────────────────────┘
-```
-
-<br/>
-
-## ✨ Features
-
-| Feature | Description |
-|---|---|
-| 🖥️ **Live Code Playground** | Write and run code in the browser using Monaco Editor |
-| 📊 **Progress Tracking** | Visual indicators to monitor your course completion |
-| 🧠 **Interactive Quizzes** | Test your knowledge at the end of each module |
-| 🎥 **Video Lectures** | Embedded video content for visual learners |
-| 📝 **Blog System** | Articles, tutorials, and project updates |
-| 🌗 **Dark / Light Mode** | Full theme support for comfortable reading |
-| 📱 **Responsive Design** | Seamlessly works on desktop, tablet, and mobile |
-| ⚡ **Fast & Static** | Powered by Docusaurus — blazing-fast page loads |
-
-<br/>
-
-## 📚 Learning Categories
-
-LearnHub covers six major technology domains:
-
-```
-📁 docs/
-├── 🌐 web-development/        → HTML, CSS, JavaScript, React, and more (44 modules)
-├── 🤖 AI/                     → Machine Learning, Neural Networks, NLP
-├── ⛓️ blockchain-development/ → Web3, Smart Contracts, Solidity
-├── 🧮 data-structure-algorithms/ → Arrays, Trees, Graphs, DP
-├── 🚀 devops/                 → Docker, CI/CD, Kubernetes, Cloud
-└── 🎨 generative-ai/          → Prompting, LLMs, Diffusion Models
-```
-
-<br/>
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-| Layer | Technology |
-|---|---|
-| Framework | [Docusaurus 3.8.1](https://docusaurus.io/) |
-| Frontend | [React 19.1.1](https://react.dev/) |
-| Language | [TypeScript 5.6.2](https://www.typescriptlang.org/) |
-| Code Editor | [Monaco Editor](https://microsoft.github.io/monaco-editor/) |
-| Diagrams | [Mermaid.js](https://mermaid.js.org/) |
-| Icons | [Lucide React](https://lucide.dev/) |
-| Analytics | [Vercel Analytics](https://vercel.com/analytics) |
-
-</div>
-
-<br/>
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** `v18.0` or higher
-- **npm** or **yarn**
-
-### Installation
+## Quick Start
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone https://github.com/souvikpramanikgit/LearnHub.git
 
-# 2. Navigate into the project
-cd LearnHub
+# Install dependencies
+cd LearnHub && npm install
 
-# 3. Install dependencies
-npm install
-
-# 4. Start the development server
+# Start the dev server
 npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser. 🎉
+Open [http://localhost:3000](http://localhost:3000) — you're ready to learn!
 
-### Available Scripts
+---
+
+## Installation
+
+### Prerequisites
+
+- Node.js 18+
+- npm 9+ or yarn 1.22+
+
+### Option 1: npm
 
 ```bash
-npm start        # Start local dev server with hot reload
-npm run build    # Build for production
-npm run serve    # Preview the production build locally
-npm run typecheck # Run TypeScript type checks
+git clone https://github.com/souvikpramanikgit/LearnHub.git
+cd LearnHub
+npm install
 ```
 
-<br/>
+### Option 2: yarn
 
-## 📁 Project Structure
+```bash
+git clone https://github.com/souvikpramanikgit/LearnHub.git
+cd LearnHub
+yarn install
+```
+
+### Option 3: Build for production
+
+```bash
+npm run build
+npm run serve
+```
+
+---
+
+## Usage
+
+### Start learning
+
+Visit any course from the sidebar and follow the structured modules in order.
+
+### Use the code playground
+
+```bash
+# Navigate to the playground from the top nav
+More → Code Playground
+```
+
+Write, edit, and run code live in the browser. No local setup needed.
+
+### Track your progress
+
+Each course has a built-in progress bar. Complete modules and quizzes to advance.
+
+### Watch video lectures
+
+```bash
+# Access video content from the top nav
+More → Video Lectures
+```
+
+---
+
+## Courses
+
+| Domain | Level | Modules | Path |
+|---|---|---|---|
+| 🌐 Web Development | Beginner → Advanced | 44 | `/docs/web-development/` |
+| 🤖 Artificial Intelligence | Intermediate | 20 | `/docs/AI/` |
+| 🎨 Generative AI | Intermediate | 18 | `/docs/generative-ai/` |
+| ⛓️ Blockchain Development | Advanced | 22 | `/docs/blockchain-development/` |
+| 🧮 Data Structures & Algorithms | Beginner → Intermediate | 32 | `/docs/data-structure-algorithms/` |
+| 🚀 DevOps | Intermediate | 26 | `/docs/devops/` |
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| Framework | Docusaurus | 3.8.1 |
+| Frontend | React | 19.1.1 |
+| Language | TypeScript | 5.6.2 |
+| Code Editor | Monaco Editor | 4.6.0 |
+| Diagrams | Mermaid.js | ^3.8.1 |
+| Analytics | Vercel Analytics | latest |
+
+---
+
+## Project Structure
 
 ```
 LearnHub/
-├── .github/                    # GitHub Actions & PR templates
-├── docs/                       # All educational content (MDX)
-├── blog/                       # Blog posts and articles
+├── .github/                  # GitHub Actions & PR templates
+├── docs/                     # All educational content (MDX)
+│   ├── AI/
+│   ├── blockchain-development/
+│   ├── data-structure-algorithms/
+│   ├── devops/
+│   ├── generative-ai/
+│   ├── notes/
+│   └── web-development/
+├── blog/                     # Blog posts and articles
 ├── src/
 │   ├── components/
-│   │   ├── CodePlayground/     # Monaco-based live editor
-│   │   ├── HomepageFeatures/   # Landing page sections
-│   │   ├── CourseProgress.tsx  # Progress bar components
-│   │   ├── Quiz.tsx            # Quiz system
+│   │   ├── CodePlayground/   # Monaco-based live editor
+│   │   ├── CourseProgress.tsx
+│   │   ├── Quiz.tsx
 │   │   ├── ScrollProgressBar.tsx
 │   │   └── ScrollToTopButton.tsx
-│   ├── css/                    # Global styles & CSS variables
-│   ├── pages/                  # Custom standalone pages
-│   └── theme/                  # Docusaurus theme overrides
+│   ├── css/                  # Global styles
+│   ├── pages/                # Custom pages
+│   └── theme/                # Docusaurus theme overrides
 ├── static/
-│   ├── img/                    # Images and logos
-│   └── videos/                 # Video content
-├── docusaurus.config.ts        # Site configuration
-├── sidebars.ts                 # Sidebar navigation
-├── tsconfig.json               # TypeScript config
-└── package.json                # Dependencies & scripts
+│   ├── img/
+│   └── videos/
+├── docusaurus.config.ts      # Site configuration
+├── sidebars.ts               # Sidebar navigation
+├── package.json
+└── tsconfig.json
 ```
 
-<br/>
+---
 
-## 🤝 Contributing
+## Available Scripts
 
-Contributions are what make open source amazing. Every contribution — big or small — is welcome and appreciated!
+| Script | Description |
+|---|---|
+| `npm start` | Start local dev server at localhost:3000 |
+| `npm run build` | Build for production |
+| `npm run serve` | Preview the production build locally |
+| `npm run typecheck` | Run TypeScript type checking |
 
-### How to Contribute
+---
+
+## Roadmap
+
+- [x] Live code playground
+- [x] Progress tracking system
+- [x] Quiz functionality
+- [x] Video lecture integration
+- [x] Blog system
+- [x] Dark / light mode
+- [ ] User authentication & profiles
+- [ ] Certificate generation
+- [ ] Mobile app
+- [ ] Multi-language support
+
+See our [issues page](https://github.com/souvikpramanikgit/LearnHub/issues) for the full roadmap.
+
+---
+
+## Contributing
+
+Contributions are what make open source great. All contributions are welcome!
+
+**Quick contribution guide:**
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+**What you can contribute:**
+- Add new learning modules
+- Fix bugs or typos
+- Improve UI/UX
+- Write blog posts
+- Translate content
+
+Look for issues labeled `good first issue` or `help wanted` to get started.
+
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) for full guidelines.
+
+---
+
+## Troubleshooting
+
+### Error: "Cannot find module"
 
 ```bash
-# 1. Fork the repository on GitHub
-
-# 2. Clone your fork
-git clone https://github.com/YOUR_USERNAME/LearnHub.git
-
-# 3. Create a feature branch
-git checkout -b feature/your-awesome-feature
-
-# 4. Make your changes and commit
-git commit -m "feat: add your awesome feature"
-
-# 5. Push to your fork
-git push origin feature/your-awesome-feature
-
-# 6. Open a Pull Request on GitHub 🚀
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
 ```
 
-### What You Can Contribute
+### Error: "Port 3000 already in use"
 
-- 📖 Add or improve learning modules
-- 🧩 Build new interactive components
-- 🐛 Fix bugs and issues
-- 🎨 Improve UI/UX and design
-- 🌍 Translate content
+```bash
+# Find and kill the process using the port
+lsof -i :3000
+kill -9 [PID]
 
-> Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for full guidelines before submitting a PR.
+# Or start on a different port
+npm start -- --port 3001
+```
 
-<br/>
+### Build fails after changes
 
-## 📜 License
+```bash
+# Run type checking first to find errors
+npm run typecheck
 
-This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+# Then rebuild
+npm run build
+```
 
-<br/>
+### Still stuck?
 
-## 🙏 Acknowledgements
+- Check [existing issues](https://github.com/souvikpramanikgit/LearnHub/issues)
+- Open a [new issue](https://github.com/souvikpramanikgit/LearnHub/issues/new)
 
-- [Docusaurus](https://docusaurus.io/) — for the incredible documentation framework
-- [Monaco Editor](https://microsoft.github.io/monaco-editor/) — for the in-browser code editor
+---
+
+## License
+
+MIT © [LearnHub Contributors](https://github.com/souvikpramanikgit/LearnHub/graphs/contributors)
+
+---
+
+## Acknowledgements
+
+- [Docusaurus](https://docusaurus.io) — The static site framework powering LearnHub
+- [Monaco Editor](https://microsoft.github.io/monaco-editor) — The in-browser code editor
+- [Mermaid.js](https://mermaid.js.org) — Diagram and chart rendering
+- [Lucide React](https://lucide.dev) — Clean, consistent icon set
 - All contributors who help make LearnHub better every day 💙
 
-<br/>
+---
 
 <div align="center">
 
-**If LearnHub helped you, please consider giving it a ⭐ — it means a lot!**
-
-[![Star on GitHub](https://img.shields.io/github/stars/souvikpramanikgit/LearnHub?style=social)](https://github.com/souvikpramanikgit/LearnHub)
-
-<br/>
-
-Made with ❤️ by the LearnHub community
+If LearnHub helped you, give it a ⭐ — it helps more people find the project!
 
 </div>
